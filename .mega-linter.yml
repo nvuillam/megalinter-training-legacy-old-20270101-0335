@@ -14,7 +14,7 @@ EXTENDS: https://raw.githubusercontent.com/nvuillam/megalinter-training-config/m
 # dashboards.internal only resolves inside the company network: CI can not check it
 SPELL_LYCHEE_ARGUMENTS:
   - --exclude
-  - '^http://dashboards\.internal'
+  - '//dashboards\.internal'
 
 # If you use ENABLE variable, all other languages/formats/tooling-formats will
 # be disabled by default
