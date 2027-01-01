@@ -17,6 +17,7 @@
     "jscpd",
     "megalinter",
     "nocasematch",
+    "nvuillam",
     "oxsecurity",
     "pylint",
     "sarif",
