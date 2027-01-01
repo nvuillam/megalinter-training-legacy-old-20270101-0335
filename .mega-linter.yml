@@ -1,0 +1,45 @@
+# Configuration file for MegaLinter
+#
+# See all available variables at https://megalinter.io/latest/config-file/ and in
+# linters documentation
+---
+# MegaLinter Docker image flavor and version, used by mega-linter-runner and coding agents
+MEGALINTER_FLAVOR: all
+MEGALINTER_VERSION: beta
+
+# Settings shared by the Patchwork repositories. One written below replaces the
+# shared one: name a list in CONFIG_PROPERTIES_TO_APPEND to add to it instead
+EXTENDS: https://raw.githubusercontent.com/nvuillam/megalinter-training-config/main/mega-linter-base.yml
+
+# Progressive rollout: these linters report without blocking. Added to the shared list
+CONFIG_PROPERTIES_TO_APPEND:
+  - DISABLE_ERRORS_LINTERS
+DISABLE_ERRORS_LINTERS:
+  # legacy debt, remove when fixed
+  - BASH_SHELLCHECK
+  - DOCKERFILE_HADOLINT
+  - PYTHON_BANDIT
+  - PYTHON_FLAKE8
+  - PYTHON_PYLINT
+  - PYTHON_RUFF
+  - REPOSITORY_BETTERLEAKS
+  - REPOSITORY_CHECKOV
+  - REPOSITORY_DEVSKIM
+  - REPOSITORY_TRIVY
+  - SPELL_CSPELL
+  - SQL_SQLFLUFF
+
+# If you use ENABLE variable, all other languages/formats/tooling-formats will
+# be disabled by default
+# ENABLE:
+
+# If you use ENABLE_LINTERS variable, all other linters will be disabled by
+# default
+# ENABLE_LINTERS:
+
+# DISABLE:
+# - COPYPASTE # Uncomment to disable checks of excessive copy-pastes
+# - SPELL # Uncomment to disable checks of spelling mistakes
+
+# Uncomment if you want MegaLinter to detect errors but not block CI to pass
+# DISABLE_ERRORS: true
