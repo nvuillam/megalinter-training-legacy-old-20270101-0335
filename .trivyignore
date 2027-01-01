@@ -1,0 +1,4 @@
+# DS-0002, non-root user: cron must run as root to start the scheduled jobs
+DS-0002
+# DS-0026, HEALTHCHECK: a batch container with no service to probe
+DS-0026
