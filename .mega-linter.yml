@@ -11,13 +11,10 @@ MEGALINTER_VERSION: beta
 # shared one: name a list in CONFIG_PROPERTIES_TO_APPEND to add to it instead
 EXTENDS: https://raw.githubusercontent.com/nvuillam/megalinter-training-config/main/mega-linter-base.yml
 
-# Progressive rollout: these linters report without blocking. Added to the shared list
-CONFIG_PROPERTIES_TO_APPEND:
-  - DISABLE_ERRORS_LINTERS
-DISABLE_ERRORS_LINTERS:
-  # legacy debt, remove when fixed
-  - SPELL_CSPELL
-  - SQL_SQLFLUFF
+# dashboards.internal only resolves inside the company network: CI can not check it
+SPELL_LYCHEE_ARGUMENTS:
+  - --exclude
+  - '//dashboards\.internal'
 
 # If you use ENABLE variable, all other languages/formats/tooling-formats will
 # be disabled by default
@@ -33,3 +30,25 @@ DISABLE_ERRORS_LINTERS:
 
 # Uncomment if you want MegaLinter to detect errors but not block CI to pass
 # DISABLE_ERRORS: true
+
+# Linters run by native mode (without Docker). CI keeps running every active linter
+NATIVE_LINTERS:
+  - ACTION_ACTIONLINT
+  - ACTION_ZIZMOR
+  - BASH_EXEC
+  - BASH_SHELLCHECK
+  - BASH_SHFMT
+  - DOCKERFILE_HADOLINT
+  - JSON_JSONLINT
+  - JSON_PRETTIER
+  - MARKDOWN_MARKDOWNLINT
+  - MARKDOWN_MARKDOWN_TABLE_FORMATTER
+  - PYTHON_BANDIT
+  - PYTHON_BLACK
+  - PYTHON_FLAKE8
+  - PYTHON_ISORT
+  - PYTHON_RUFF
+  - PYTHON_TY
+  - SQL_SQLFLUFF
+  - YAML_PRETTIER
+  - YAML_YAMLLINT
