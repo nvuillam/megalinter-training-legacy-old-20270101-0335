@@ -10,3 +10,24 @@ It was written years before Patchwork and nobody wants to rewrite it. Patchwork 
 2. `stats/compute.py` computes the waiting times
 3. `reports/*.sql` fill the dashboards
 * Owner: the platform team
+
+## Lint on your machine
+
+MegaLinter git hooks lint your changes without Docker (native mode, beta).
+The `pre-commit` hook checks the files of the commit and the `pre-push` hook
+checks the whole repository. Both apply fixes and block on errors.
+
+You need [Node.js](https://nodejs.org/), [uv](https://docs.astral.sh/uv/) and,
+on Windows, Git Bash. In your clone, run once:
+
+```bash
+npx mega-linter-runner@beta --install-linters
+npx mega-linter-runner@beta --install-hooks pre-commit pre-push
+npx mega-linter-runner@beta --approve-repo
+```
+
+The last command shows what the MegaLinter configuration of the repository
+would run on your machine, then asks you to approve it. Read it before you
+accept. It needs an interactive terminal.
+
+The hooks run the `NATIVE_LINTERS` of `.mega-linter.yml`. CI runs every linter.
