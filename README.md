@@ -31,3 +31,6 @@ would run on your machine, then asks you to approve it. Read it before you
 accept. It needs an interactive terminal.
 
 The hooks run the `NATIVE_LINTERS` of `.mega-linter.yml`. CI runs every linter.
+
+The hooks do not read the shared configuration that `.mega-linter.yml` extends,
+because it is a remote file: their result can differ from CI.
