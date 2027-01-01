@@ -50,7 +50,7 @@ def main():
         return 1
     averages = compute(pulls)
     export(averages, sys.argv[2])
-    if DEBUG == True:
+    if DEBUG:
         print(averages)
     return 0
 
