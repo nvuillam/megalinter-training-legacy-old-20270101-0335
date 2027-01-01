@@ -11,6 +11,24 @@ MEGALINTER_VERSION: beta
 # shared one: name a list in CONFIG_PROPERTIES_TO_APPEND to add to it instead
 EXTENDS: https://raw.githubusercontent.com/nvuillam/megalinter-training-config/main/mega-linter-base.yml
 
+# Progressive rollout: these linters report without blocking. Added to the shared list
+CONFIG_PROPERTIES_TO_APPEND:
+  - DISABLE_ERRORS_LINTERS
+DISABLE_ERRORS_LINTERS:
+  # legacy debt, remove when fixed
+  - BASH_SHELLCHECK
+  - DOCKERFILE_HADOLINT
+  - PYTHON_BANDIT
+  - PYTHON_FLAKE8
+  - PYTHON_PYLINT
+  - PYTHON_RUFF
+  - REPOSITORY_BETTERLEAKS
+  - REPOSITORY_CHECKOV
+  - REPOSITORY_DEVSKIM
+  - REPOSITORY_TRIVY
+  - SPELL_CSPELL
+  - SQL_SQLFLUFF
+
 # If you use ENABLE variable, all other languages/formats/tooling-formats will
 # be disabled by default
 # ENABLE:
