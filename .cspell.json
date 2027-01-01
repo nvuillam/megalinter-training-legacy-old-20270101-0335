@@ -13,12 +13,17 @@
   "noConfigSearch": true,
   "words": [
     "artipacked",
+    "devskim",
     "jscpd",
     "megalinter",
     "nocasematch",
     "oxsecurity",
+    "pylint",
+    "sarif",
+    "shellcheck",
     "shopt",
     "skipfix",
+    "sqlfluff",
     "stefanzweifel",
     "venv",
     "zizmor"
